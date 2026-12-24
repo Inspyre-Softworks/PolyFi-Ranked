@@ -1471,7 +1471,10 @@ class Application:
         if args.operation in ('install', 'check') and not args.profile:
             self.argument_parser.error('floating-ip check and install require --profile')
         shell = Path(os.environ['SystemRoot']) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
-        script = Path(__file__).with_name('floating_ip.ps1')
+        # PyInstaller launches app.py at the bundle root but keeps data in the package.
+        import wifi_pref_manager
+
+        script = Path(wifi_pref_manager.__file__).with_name('floating_ip.ps1')
         command = [
             str(shell), '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
             '-File', str(script), '-Action', args.operation,

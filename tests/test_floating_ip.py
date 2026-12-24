@@ -9,7 +9,10 @@ import pytest
 from wifi_pref_manager import app
 
 
-def test_cli(tmp_path, monkeypatch):
+@pytest.mark.parametrize('bundled', [False, True])
+def test_cli(tmp_path, monkeypatch, bundled):
+    if bundled:
+        monkeypatch.setattr(app, '__file__', str(tmp_path / 'app.py'))
     profile = tmp_path / 'test profile.json'
     profile.write_text('{}')
     monkeypatch.setenv('SystemRoot', 'Windows')
