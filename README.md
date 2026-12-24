@@ -28,6 +28,18 @@ A Windows-focused Python application that lets you define an ordered list of Wi-
 - Ethernet-aware Wi-Fi action mode (`disconnect_and_disable_autoconnect` or `disable_adapter`)
 - Optional startup splash screen with transparent PNG support
 
+## Keep a LAN service reachable when undocking
+
+With two DHCP reservations on one LAN, PolyFi can move a third, private
+IPv4 address between Ethernet and Wi-Fi. Ethernet takes priority. Point
+local DNS at the third address once. The helper is optional and runs
+independently of the tray.
+
+Start with the [example profile](config/floating-ip.example.json). Replace
+every example value, then follow the [setup and rollback guide](docs/floating-ip.rst).
+Installation requires administrator rights. Remove the helper separately
+before uninstalling PolyFi.
+
 ## Quick Start
 
 ```powershell

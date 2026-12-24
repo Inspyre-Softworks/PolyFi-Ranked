@@ -22,6 +22,8 @@ hiddenimports = collect_submodules('pystray')
 hiddenimports.append('PIL.ImageTk')
 datas = collect_data_files('inspy_logger', includes=['version/VERSION.txt'])
 
+datas.append((str(src_root / 'wifi_pref_manager' / 'floating_ip.ps1'), 'wifi_pref_manager'))
+
 a = Analysis(
     [str(src_root / 'wifi_pref_manager' / 'app.py')],
     pathex=[str(src_root)],

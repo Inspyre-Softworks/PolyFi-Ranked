@@ -113,3 +113,17 @@ Task Scheduler Entry Points
    .. code-block:: powershell
 
       polyfi-ranked-install-task --uninstall
+
+Floating IPv4 on Windows
+------------------------
+
+.. code-block:: powershell
+
+   polyfi-ranked windows floating-ip check --profile profile.json
+   polyfi-ranked windows floating-ip install --profile profile.json
+   polyfi-ranked windows floating-ip status
+   polyfi-ranked windows floating-ip remove
+
+Use ``polyfi-ranked-console.exe`` for the Windows installer build. See
+:doc:`floating-ip` for profile fields, required privileges, verification
+and rollback.

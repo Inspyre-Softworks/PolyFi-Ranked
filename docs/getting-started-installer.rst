@@ -108,6 +108,14 @@ without requiring a restart.
    The SSIDs you list must already exist as saved Windows Wi-Fi profiles.
    PolyFi uses ``netsh wlan`` to switch between them.
 
+Optional floating IPv4 task
+---------------------------
+
+The installer leaves this feature off. See :doc:`floating-ip` to enable it.
+If enabled, run ``polyfi-ranked-console.exe windows floating-ip remove``
+as administrator before uninstalling PolyFi. Closing the tray or removing
+the normal logon task leaves this separate boot task running.
+
 Default File Paths
 ------------------
 

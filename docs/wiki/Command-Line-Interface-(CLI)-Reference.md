@@ -318,3 +318,11 @@ Use these links to jump to sections on this page.
 | `windows uninstall` | [`windows uninstall`](#windows-uninstall) |
 | Task Scheduler Entry Points | [Task Scheduler Entry Points](#task-scheduler-entry-points) |
 | `polyfi-ranked-install-task` | [`polyfi-ranked-install-task`](#polyfi-ranked-install-task) |
+
+## Floating IPv4
+
+Use `polyfi-ranked windows floating-ip check --profile profile.json` to
+preview the preferred adapter. Use `install --profile profile.json` from
+an administrator terminal to enable it. The same command group supports
+`status` and `remove`. The Windows bundle uses `polyfi-ranked-console.exe`.
+See the [configuration and recovery guide](https://polyfi-ranked.readthedocs.io/en/latest/floating-ip.html).
