@@ -219,6 +219,13 @@ class Application:
         windows_subparsers = windows_parser.add_subparsers(dest='windows_command')
         windows_subparsers.required = True
 
+        floating = windows_subparsers.add_parser(
+            'floating-ip', help='Manage an optional floating LAN IPv4 address.'
+        )
+        floating.add_argument('operation', choices=['check', 'install', 'status', 'remove'])
+        floating.add_argument('--profile', type=Path, help='JSON network profile for check or install.')
+        floating.set_defaults(handler=self.handle_floating_ip)
+
         start_menu_parser = windows_subparsers.add_parser('start-menu', help='Manage the Start Menu shortcut.')
         start_menu_subparsers = start_menu_parser.add_subparsers(dest='start_menu_command')
         start_menu_subparsers.required = True
@@ -1458,6 +1465,23 @@ class Application:
         for error in errors:
             print(error, file=sys.stderr)
         return 1 if errors else 0
+
+    def handle_floating_ip(self, args: argparse.Namespace) -> int:
+        """Run the independent IPv4 helper without elevating the tray process."""
+        if args.operation in ('install', 'check') and not args.profile:
+            self.argument_parser.error('floating-ip check and install require --profile')
+        shell = Path(os.environ['SystemRoot']) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
+        # PyInstaller launches app.py at the bundle root but keeps data in the package.
+        import wifi_pref_manager
+
+        script = Path(wifi_pref_manager.__file__).with_name('floating_ip.ps1')
+        command = [
+            str(shell), '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+            '-File', str(script), '-Action', args.operation,
+        ]
+        if args.profile:
+            command.extend(['-ProfilePath', str(args.profile.resolve(strict=True))])
+        return subprocess.run(command, check=False).returncode
 
     def handle_wifi_tasks_install_command(self, args: argparse.Namespace) -> int:
         """

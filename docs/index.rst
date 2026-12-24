@@ -17,6 +17,7 @@ highest-priority available Wi-Fi network from your configured preference list.
 
    cli-reference
    runtime-features
+   floating-ip
 
 .. toctree::
    :maxdepth: 2

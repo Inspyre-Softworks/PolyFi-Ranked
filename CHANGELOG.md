@@ -7,6 +7,16 @@ versions so packaging, docs, and support paths stay aligned.
 
 ## [Unreleased]
 
+## [1.0.0-rc.2] - 2026-12-23
+
+### Added
+
+- Optional Windows floating IPv4 task with Ethernet preference, DHCP
+  lease and gateway checks, status reporting and removal.
+- Added a sample JSON profile, setup instructions and a failover test plan.
+  The task runs independently of the tray. Remove it explicitly before
+  uninstalling PolyFi. Existing connections may drop during a switch.
+
 ## [1.0.0-rc.1] - 2026-06-11
 
 ### Changed
